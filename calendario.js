@@ -12,14 +12,37 @@ const CONFIG = {
 /* ========== 2. DADOS (substitua pelo JSON exportado) ========== */
 const DADOS = {
  macro: [
-  {id:"p1",tipo:"periodo",titulo:"1.º Período",inicio:"2026-09-14",fim:"2026-12-17",notas:"Exemplo: confirmar com o calendário escolar oficial"}
+  {id:"p1",tipo:"periodo",titulo:"1.º Período",inicio:"2026-09-14",fim:"2026-12-17",notas:"Exemplo: confirmar com o calendário escolar oficial"},
+  {id:"a1",tipo:"avaliacao",titulo:"Reuniões de avaliação do 1.º período",inicio:"2026-12-18",fim:"2026-12-22",notas:""},
+  {id:"f1",tipo:"ferias",titulo:"Interrupção do Natal",inicio:"2026-12-18",fim:"2027-01-04",notas:""},
+  {id:"p2",tipo:"periodo",titulo:"2.º Período",inicio:"2027-01-05",fim:"2027-03-19",notas:""},
+  {id:"f2",tipo:"ferias",titulo:"Interrupção do Carnaval",inicio:"2027-02-08",fim:"2027-02-10",notas:""},
+  {id:"m1",tipo:"marco",titulo:"Torneio interturmas",inicio:"2027-03-10",fim:"2027-03-10",notas:"Exemplo de marco do estágio"},
+  {id:"f3",tipo:"ferias",titulo:"Interrupção da Páscoa",inicio:"2027-03-22",fim:"2027-04-02",notas:""},
+  {id:"p3",tipo:"periodo",titulo:"3.º Período",inicio:"2027-04-05",fim:"2027-06-09",notas:""},
+  {id:"m2",tipo:"marco",titulo:"Dia do Desporto Escolar",inicio:"2027-05-12",fim:"2027-05-12",notas:"Exemplo de marco do estágio"}
  ],
  meso: [
-  {id:"u1",periodo:"p1",titulo:"UD1 · Voleibol",inicio:"2026-09-14",fim:"2026-11-06",aulas:"16",objetivos:"Executar passe e manchete com qualidade\nParticipar no jogo 2x2 aplicando as regras",conteudos:"Passe, manchete e serviço\nJogo 2x2",competencias:"Desenvolvimento motor\nCultura desportiva",recursos:"Bolas de voleibol e redes\nGrelha de avaliação diagnóstica"},
+  {id:"u1",periodo:"p1",titulo:"UD1 · Voleibol",inicio:"2026-09-14",fim:"2026-10-23",aulas:"12",objetivos:"Executar passe e manchete com qualidade\nParticipar no jogo 2x2 aplicando as regras",conteudos:"Passe, manchete e serviço\nJogo 2x2",competencias:"Desenvolvimento motor\nCultura desportiva",recursos:"Bolas de voleibol e redes\nGrelha de avaliação diagnóstica"},
+  {id:"u2",periodo:"p1",titulo:"UD2 · Basquetebol",inicio:"2026-10-26",fim:"2026-12-11",aulas:"12",objetivos:"Executar lançamento na passada e passe com oposição\nParticipar no jogo 3x3 com cooperação",conteudos:"Drible, passe e lançamento\nJogo 3x3",competencias:"Desenvolvimento motor\nConceitos psicossociais",recursos:"Bolas de basquetebol e coletes"},
+  {id:"u3",periodo:"p2",titulo:"UD3 · Natação e Pólo Aquático",inicio:"2027-01-05",fim:"2027-02-26",aulas:"12",objetivos:"Nadar crol com coordenação respiratória\nParticipar em jogo reduzido de pólo aquático",conteudos:"Adaptação ao meio aquático\nCrol e retropedalagem\nJogo do Piolho",competencias:"Desenvolvimento motor\nCondição física",recursos:"Pranchas e bolas"},
+  {id:"u4",periodo:"p2",titulo:"UD4 · Ginástica",inicio:"2027-03-01",fim:"2027-03-19",aulas:"6",objetivos:"Executar o rolamento à frente e à retaguarda\nApoiar e ajudar os colegas em segurança",conteudos:"Rolamentos e equilíbrios\nSequência gímnica",competencias:"Desenvolvimento motor\nConceitos psicossociais",recursos:"Colchões e bancos suecos"},
+  {id:"u5",periodo:"p3",titulo:"UD5 · Atletismo",inicio:"2027-04-05",fim:"2027-05-14",aulas:"10",objetivos:"Executar partida de pé e aceleração\nParticipar em estafetas de velocidade",conteudos:"Partida, aceleração e passagem de testemunho",competencias:"Desenvolvimento motor\nCondição física",recursos:"Cones, testemunhos e cronómetro"},
+  {id:"u6",periodo:"p3",titulo:"UD6 · Badminton",inicio:"2027-05-17",fim:"2027-06-04",aulas:"6",objetivos:"Executar o clear e o serviço curto\nParticipar em jogo de pares",conteudos:"Pega, deslocamentos e batimentos\nJogo de pares",competencias:"Desenvolvimento motor\nCultura desportiva",recursos:"Raquetes, volantes e redes"}
  ],
  micro: [
   {id:"a01",unidade:"u1",data:"2026-09-15",sessao:"1",sumario:"Apresentação e avaliação diagnóstica de Voleibol.",plano:"planos/aula-01.pdf"},
   {id:"a02",unidade:"u1",data:"2026-09-17",sessao:"2",sumario:"Passe e manchete: aquisição do gesto técnico.",plano:"planos/aula-02.pdf"},
+  {id:"a03",unidade:"u2",data:"2026-10-27",sessao:"1",sumario:"Drible e passe: exercícios a pares e jogo 1x1.",plano:"planos/aula-03.pdf"},
+  {id:"a04",unidade:"u2",data:"2026-10-29",sessao:"2",sumario:"Lançamento na passada e jogo 3x3.",plano:"planos/aula-04.pdf"},
+  {id:"a05",unidade:"u3",data:"2027-01-12",sessao:"1",sumario:"Adaptação ao meio aquático.",plano:"planos/aula-05.pdf"},
+  {id:"a06",unidade:"u3",data:"2027-02-02",sessao:"2",sumario:"Crol, retropedalagem e jogo do Piolho.",plano:"planos/aula-06.pdf"},
+  {id:"a07",unidade:"u4",data:"2027-03-02",sessao:"1",sumario:"Rolamento à frente: aquisição do gesto técnico.",plano:"planos/aula-07.pdf"},
+  {id:"a08",unidade:"u4",data:"2027-03-04",sessao:"2",sumario:"Rolamento à retaguarda e sequência gímnica.",plano:"planos/aula-08.pdf"},
+  {id:"a09",unidade:"u5",data:"2027-04-13",sessao:"1",sumario:"Corrida de velocidade: partida e aceleração.",plano:"planos/aula-09.pdf"},
+  {id:"a10",unidade:"u5",data:"2027-04-15",sessao:"2",sumario:"Estafetas de velocidade e passagem de testemunho.",plano:"planos/aula-10.pdf"},
+  {id:"a11",unidade:"u6",data:"2027-05-25",sessao:"1",sumario:"Pega da raquete e deslocamentos.",plano:"planos/aula-11.pdf"},
+  {id:"a12",unidade:"u6",data:"2027-05-27",sessao:"2",sumario:"Serviço curto e jogo de pares.",plano:"planos/aula-12.pdf"}
  ]
 };
 

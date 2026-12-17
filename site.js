@@ -24,13 +24,60 @@
     primeira = false;
   }
 
-  /* contador de tarefas concluídas por área */
-  Array.prototype.forEach.call(document.querySelectorAll(".area"), function (a) {
-    var todas = a.querySelectorAll("li[data-estado]").length;
-    var feitas = a.querySelectorAll('li[data-estado="feito"]').length;
-    var p = a.querySelector("[data-progresso]");
-    if (p) p.textContent = feitas + " de " + todas + " tarefas concluídas";
+  /* interruptor de estado das tarefas + contador por área
+     Para partilhar o estado entre todos, colar em BASE o endereço da base de dados Firebase (ver README.md).
+     Vazio = os interruptores mexem, mas não guardam (ao recarregar voltam ao exemplo). */
+  var BASE = "";
+  var NOMES = { nao: "Por começar", curso: "Em curso", feito: "Feito" };
+  var ORDEM = ["nao", "curso", "feito"];
+  var guardado = {};
+  var tarefas = Array.prototype.slice.call(document.querySelectorAll(".tarefas li"));
+  var pintores = [];
+  function contar() {
+    Array.prototype.forEach.call(document.querySelectorAll(".area"), function (a) {
+      var todas = a.querySelectorAll(".tarefas li").length;
+      var feitas = a.querySelectorAll('.tarefas li[data-estado="feito"]').length;
+      var p = a.querySelector("[data-progresso]");
+      if (p) p.textContent = feitas + " de " + todas + " tarefas concluídas";
+    });
+  }
+  function enviar(k, v) {
+    if (!BASE) return;
+    fetch(BASE.replace(/\/$/, "") + "/estados/t" + k + ".json", { method: "PUT", body: JSON.stringify(v) }).catch(function () {});
+  }
+  tarefas.forEach(function (li, k) {
+    var v = guardado[k] || li.getAttribute("data-estado") || "nao";
+    if (!NOMES[v]) v = "nao";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "estado";
+    b.innerHTML = '<span class="estado-txt"></span><span class="estado-trilho"><span class="estado-bola"></span></span>';
+    function pintar() {
+      li.setAttribute("data-estado", v); b.setAttribute("data-v", v);
+      b.querySelector(".estado-txt").textContent = NOMES[v];
+      b.setAttribute("aria-label", "Estado da tarefa: " + NOMES[v] + ". Clique para mudar.");
+    }
+    b.addEventListener("click", function () {
+      v = ORDEM[(ORDEM.indexOf(v) + 1) % 3]; pintar(); contar();
+      guardado[k] = v; enviar(k, v);
+    });
+    pintores[k] = function (novo) { if (NOMES[novo] && novo !== v) { v = novo; pintar(); } };
+    pintar(); li.appendChild(b);
   });
+  contar();
+  function sincronizar() {
+    if (!BASE) return;
+    fetch(BASE.replace(/\/$/, "") + "/estados.json").then(function (r) { return r.json(); }).then(function (d) {
+      if (!d) return;
+      Object.keys(d).forEach(function (c) {
+        var k = parseInt(c.slice(1), 10);
+        if (pintores[k]) pintores[k](d[c]);
+      });
+      contar();
+    }).catch(function () {});
+  }
+  sincronizar();
+  setInterval(sincronizar, 15000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) sincronizar(); });
 
   botao.addEventListener("click", function () {
     var aberto = menu.classList.toggle("aberto");

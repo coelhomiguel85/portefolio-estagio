@@ -115,15 +115,6 @@ section[hidden]{display:none}
 .objarea{color:var(--mudo)}
 .tarefas{list-style:none;margin:10px 0 14px;padding:0}
 .tarefas li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:9px 0;border-top:1px solid var(--linha)}
-.tarefas li::after{flex:0 0 auto;font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
-.tarefas li[data-estado="porfazer"]::after{content:"Por fazer";background:#e7ecf1;color:var(--tinta)}
-.tarefas li[data-estado="curso"]::after{content:"Em curso";background:var(--apito);color:var(--tinta)}
-.tarefas li[data-estado="feito"]::after{content:"Feito";background:var(--quadra);color:#fff}
-.legenda-estado{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:.8rem;font-weight:600}
-.legenda-estado span{padding:2px 10px;border-radius:99px}
-.legenda-estado .e-porfazer{background:#e7ecf1;color:var(--tinta)}
-.legenda-estado .e-curso{background:var(--apito);color:var(--tinta)}
-.legenda-estado .e-feito{background:var(--quadra);color:#fff}
 .momentos{padding-left:1.3em}.momentos li{margin-bottom:.4em}
 .fonte-doc{margin-top:28px;padding-top:12px;border-top:1px solid var(--linha);font-size:.9rem;color:var(--mudo)}
 .contexto{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:6px 24px;margin:0 0 8px}
@@ -160,6 +151,16 @@ section[data-page]{scroll-margin-top:60px}
 @media (max-width:420px){.pessoas.carrossel .pessoa img{width:200px;height:250px}}
 
 .contexto dd.espaco{min-height:1.5em;border-bottom:1px solid var(--linha)}
-.legenda-estado{align-items:center}
-.legenda-estado{font-weight:400;color:var(--mudo)}
-.legenda-estado span{font-weight:600}
+
+/* Interruptor de estado das tarefas */
+.tarefas li{align-items:center}
+.estado{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;color:var(--tinta)}
+.estado-txt{font-size:.82rem;font-weight:600;min-width:92px;text-align:right}
+.estado-trilho{position:relative;width:58px;height:26px;border-radius:99px;background:#d5dde6;transition:background .25s;flex:0 0 auto}
+.estado-bola{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(14,34,56,.35);transition:left .25s}
+.estado[data-v="curso"] .estado-trilho{background:var(--apito)}
+.estado[data-v="curso"] .estado-bola{left:19px}
+.estado[data-v="feito"] .estado-trilho{background:var(--quadra)}
+.estado[data-v="feito"] .estado-bola{left:35px}
+.estado:focus-visible{outline:3px solid var(--apito);outline-offset:3px;border-radius:99px}
+@media (max-width:560px){.estado{align-self:flex-start}.estado-txt{text-align:left}.tarefas li{flex-direction:column;align-items:flex-start}}
