@@ -12,26 +12,14 @@ const CONFIG = {
 /* ========== 2. DADOS (substitua pelo JSON exportado) ========== */
 const DADOS = {
  macro: [
-  {id:"p1",tipo:"periodo",titulo:"1.º Período",inicio:"2026-09-14",fim:"2026-12-17",notas:"Datas ilustrativas: confirmar com o calendário escolar oficial"},
-  {id:"f1",tipo:"ferias",titulo:"Interrupção do Natal",inicio:"2026-12-18",fim:"2027-01-04",notas:""},
-  {id:"a1",tipo:"avaliacao",titulo:"Reuniões de avaliação do 1.º período",inicio:"2026-12-18",fim:"2026-12-22",notas:""},
-  {id:"p2",tipo:"periodo",titulo:"2.º Período",inicio:"2027-01-05",fim:"2027-03-19",notas:""},
-  {id:"f2",tipo:"ferias",titulo:"Interrupção do Carnaval",inicio:"2027-02-08",fim:"2027-02-10",notas:""},
-  {id:"m1",tipo:"marco",titulo:"Torneio interturmas",inicio:"2027-03-10",fim:"2027-03-10",notas:"Exemplo de marco do estágio"},
-  {id:"f3",tipo:"ferias",titulo:"Interrupção da Páscoa",inicio:"2027-03-22",fim:"2027-04-02",notas:""},
-  {id:"p3",tipo:"periodo",titulo:"3.º Período",inicio:"2027-04-05",fim:"2027-06-09",notas:""}
+  {id:"p1",tipo:"periodo",titulo:"1.º Período",inicio:"2026-09-14",fim:"2026-12-17",notas:"Exemplo: confirmar com o calendário escolar oficial"}
  ],
  meso: [
   {id:"u1",periodo:"p1",titulo:"UD1 · Voleibol",inicio:"2026-09-14",fim:"2026-11-06",aulas:"16",objetivos:"Executar passe e manchete com qualidade\nParticipar no jogo 2x2 aplicando as regras",conteudos:"Passe, manchete e serviço\nJogo 2x2",competencias:"Desenvolvimento motor\nCultura desportiva",recursos:"Bolas de voleibol e redes\nGrelha de avaliação diagnóstica"},
-  {id:"u2",periodo:"p2",titulo:"UD2 · Natação e Pólo Aquático",inicio:"2027-01-05",fim:"2027-02-26",aulas:"12",objetivos:"Nadar crol com coordenação respiratória\nParticipar em jogo reduzido de pólo aquático",conteudos:"Crol e retropedalagem\nJogos de adaptação ao meio aquático",competencias:"Desenvolvimento motor\nSaúde e segurança",recursos:"Piscina\nPranchas e bolas"},
-  {id:"u3",periodo:"p3",titulo:"UD3 · Atletismo",inicio:"2027-04-05",fim:"2027-05-28",aulas:"12",objetivos:"Executar corrida de velocidade e estafetas",conteudos:"Partida, aceleração e passagem de testemunho",competencias:"Desenvolvimento motor\nCooperação",recursos:"Pista e cones\nTestemunhos"}
  ],
  micro: [
   {id:"a01",unidade:"u1",data:"2026-09-15",sessao:"1",sumario:"Apresentação e avaliação diagnóstica de Voleibol.",plano:"planos/aula-01.pdf"},
   {id:"a02",unidade:"u1",data:"2026-09-17",sessao:"2",sumario:"Passe e manchete: aquisição do gesto técnico.",plano:"planos/aula-02.pdf"},
-  {id:"a03",unidade:"u2",data:"2027-01-12",sessao:"1",sumario:"Adaptação ao meio aquático.",plano:"planos/aula-03.pdf"},
-  {id:"a04",unidade:"u2",data:"2027-02-02",sessao:"4",sumario:"Crol, retropedalagem e jogo do Piolho.",plano:"planos/aula-04.pdf"},
-  {id:"a05",unidade:"u3",data:"2027-04-08",sessao:"1",sumario:"Corrida de velocidade: partida e aceleração.",plano:"planos/aula-05.pdf"}
  ]
 };
 
@@ -43,7 +31,7 @@ const LBL = { periodo: "Período", avaliacao: "Avaliação", ferias: "Interrupç
 const F = {
  macro: [["tipo","Tipo","select",["periodo","avaliacao","ferias","marco"]],["titulo","Título"],["inicio","Início","date"],["fim","Fim","date"],["notas","Notas","textarea"]],
  meso: [["periodo","Período","ref:macro"],["titulo","Título da unidade"],["inicio","Início","date"],["fim","Fim","date"],["aulas","N.º de aulas previstas","number"],["objetivos","Objetivos (um por linha)","textarea"],["conteudos","Conteúdos (um por linha)","textarea"],["competencias","Competências / Aprendizagens Essenciais","textarea"],["recursos","Recursos (um por linha)","textarea"]],
- micro: [["unidade","Unidade didática","ref:meso"],["data","Data","date"],["sessao","N.º da aula","number"],["sumario","Sumário"],["plano","Link do plano de aula (PDF no repositório, ex.: planos/aula-01.pdf, ou link do Google Drive)"]]
+ micro: [["unidade","Unidade didática","ref:meso"],["data","Data","date"],["sessao","N.º da aula","number"],["sumario","Sumário"],["plano","Link do plano de aula (PDF no repositório, ex.: planos/aula-01.pdf, ou link do Google Drive)"],["reflexao","Link da reflexão da aula (opcional)"]]
 };
 let D, fonteSheets = false;
 const S = { v: "macro", p: "", u: "", q: "", edit: null, nivel: "micro", aviso: "" };
@@ -125,6 +113,8 @@ function vMeso() {
       <button class="lnk" data-go="micro" data-u="${u.id}">${n===1?'Ver o plano de aula':'Ver os '+n+' planos de aula'}</button>${edBtns("meso", u.id)}</article>`; }).join("") || '<p class="muted">Não há unidades neste período. Adicione uma no separador Adicionar.</p>'}</div>`;
 }
 
+const linkOk = p => p && (/^https?:\/\//i.test(p) || !/^[a-z][a-z0-9+.-]*:/i.test(p));
+const reflexaoBtn = r => { r = String(r || "").trim(); return linkOk(r) ? `<a class="plano sec" href="${esc(r)}" target="_blank" rel="noopener">Ver reflexão da aula</a>` : ""; };
 const planoBtn = p => {
   p = String(p || "").trim();
   const ok = p && (/^https?:\/\//i.test(p) || !/^[a-z][a-z0-9+.-]*:/i.test(p));
@@ -141,7 +131,7 @@ function vMicro() {
   <div class="list">${as.map(a => { const u = byId("meso", a.unidade), p = u && byId("macro", u.periodo);
     return `<article class="card aula${prox === a ? " atual" : ""}"><div class="date"><b>${a.data ? dt(a.data).getDate() : "?"}</b><span>${a.data ? dt(a.data).toLocaleDateString("pt-PT", { month: "short" }) : ""}</span></div>
       <div class="body"><p class="muted">${p ? esc(p.titulo) + " › " : ""}${u ? `<a data-go="meso" data-u="${u.id}">${esc(u.titulo)}</a>` : "Sem unidade"} › Aula ${esc(a.sessao || "?")} ${prox === a ? '<span class="tag">próxima</span>' : ""}</p>
-      <h3>${esc(a.sumario)}</h3>${planoBtn(a.plano)}${edBtns("micro", a.id)}</div></article>`; }).join("") || '<p class="muted">Nenhum plano de aula corresponde a este filtro.</p>'}</div>`;
+      <h3>${esc(a.sumario)}</h3>${planoBtn(a.plano)}${reflexaoBtn(a.reflexao)}${edBtns("micro", a.id)}</div></article>`; }).join("") || '<p class="muted">Nenhum plano de aula corresponde a este filtro.</p>'}</div>`;
 }
 
 function vGerir() {
@@ -279,6 +269,8 @@ details ul{margin:4px 0 0;padding-left:20px}
 .crumb button{padding:2px 8px;font-size:.8em}
 .plano{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:5px}
 .plano:hover{background:#0e2238}
+.plano.sec{background:var(--paper);color:var(--ink);border:1px solid var(--ink);margin-left:8px;padding:8px 16px}
+.plano.sec:hover{background:var(--ink2)}
 .plano-vazio{margin:8px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:5px;color:var(--mu);font-size:.9em}
 .ed{display:flex;gap:6px;margin-top:10px}.ed button{font-size:.78em;padding:3px 9px}
 .aviso{background:#fff6e8;border:1px solid #f0c27a;padding:8px 12px;border-radius:6px}
