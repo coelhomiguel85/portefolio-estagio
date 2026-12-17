@@ -27,11 +27,11 @@ const DADOS = {
   {id:"u3",periodo:"p3",titulo:"UD3 · Atletismo",inicio:"2027-04-05",fim:"2027-05-28",aulas:"12",objetivos:"Executar corrida de velocidade e estafetas",conteudos:"Partida, aceleração e passagem de testemunho",competencias:"Desenvolvimento motor\nCooperação",recursos:"Pista e cones\nTestemunhos"}
  ],
  micro: [
-  {id:"a01",unidade:"u1",data:"2026-09-15",sessao:"1",sumario:"Apresentação e avaliação diagnóstica de Voleibol.",atividades:"Jogo 2x2\nPreenchimento da grelha de diagnóstico",estrategias:"Jogo reduzido\nObservação sistemática",avaliacao:"Grelha de avaliação diagnóstica (escala 1 a 3)",materiais:"Grelha de diagnóstico\nhttps://exemplo.pt/grelha-voleibol.pdf"},
-  {id:"a02",unidade:"u1",data:"2026-09-17",sessao:"2",sumario:"Passe e manchete: aquisição do gesto técnico.",atividades:"Exercícios a pares\nJogo condicionado 2x2",estrategias:"Instrução demonstrativa\nFeedback individual",avaliacao:"Observação dos critérios de êxito",materiais:"Bolas e redes"},
-  {id:"a03",unidade:"u2",data:"2027-01-12",sessao:"1",sumario:"Adaptação ao meio aquático.",atividades:"Imersão e flutuação\nDeslizamentos",estrategias:"Jogos de adaptação",avaliacao:"Observação da confiança no meio aquático",materiais:"Pranchas"},
-  {id:"a04",unidade:"u2",data:"2027-02-02",sessao:"4",sumario:"Crol, retropedalagem e jogo do Piolho.",atividades:"Crol com coordenação respiratória\nRetropedalagem\nJogo do Piolho",estrategias:"Instrução demonstrativa\nJogo de perseguição na água",avaliacao:"Observação do deslocamento e da respiração",materiais:"Pranchas e bolas"},
-  {id:"a05",unidade:"u3",data:"2027-04-08",sessao:"1",sumario:"Corrida de velocidade: partida e aceleração.",atividades:"Partidas de pé\nEstafetas de velocidade",estrategias:"Exercício critério",avaliacao:"Grelha de observação",materiais:"Cones e testemunhos"}
+  {id:"a01",unidade:"u1",data:"2026-09-15",sessao:"1",sumario:"Apresentação e avaliação diagnóstica de Voleibol.",plano:"planos/aula-01.pdf"},
+  {id:"a02",unidade:"u1",data:"2026-09-17",sessao:"2",sumario:"Passe e manchete: aquisição do gesto técnico.",plano:"planos/aula-02.pdf"},
+  {id:"a03",unidade:"u2",data:"2027-01-12",sessao:"1",sumario:"Adaptação ao meio aquático.",plano:"planos/aula-03.pdf"},
+  {id:"a04",unidade:"u2",data:"2027-02-02",sessao:"4",sumario:"Crol, retropedalagem e jogo do Piolho.",plano:"planos/aula-04.pdf"},
+  {id:"a05",unidade:"u3",data:"2027-04-08",sessao:"1",sumario:"Corrida de velocidade: partida e aceleração.",plano:"planos/aula-05.pdf"}
  ]
 };
 
@@ -43,7 +43,7 @@ const LBL = { periodo: "Período", avaliacao: "Avaliação", ferias: "Interrupç
 const F = {
  macro: [["tipo","Tipo","select",["periodo","avaliacao","ferias","marco"]],["titulo","Título"],["inicio","Início","date"],["fim","Fim","date"],["notas","Notas","textarea"]],
  meso: [["periodo","Período","ref:macro"],["titulo","Título da unidade"],["inicio","Início","date"],["fim","Fim","date"],["aulas","N.º de aulas previstas","number"],["objetivos","Objetivos (um por linha)","textarea"],["conteudos","Conteúdos (um por linha)","textarea"],["competencias","Competências / Aprendizagens Essenciais","textarea"],["recursos","Recursos (um por linha)","textarea"]],
- micro: [["unidade","Unidade didática","ref:meso"],["data","Data","date"],["sessao","N.º da aula","number"],["sumario","Sumário"],["atividades","Atividades (uma por linha)","textarea"],["estrategias","Estratégias","textarea"],["avaliacao","Avaliação formativa","textarea"],["materiais","Materiais e links (um por linha)","textarea"]]
+ micro: [["unidade","Unidade didática","ref:meso"],["data","Data","date"],["sessao","N.º da aula","number"],["sumario","Sumário"],["plano","Link do plano de aula (PDF no repositório, ex.: planos/aula-01.pdf, ou link do Google Drive)"]]
 };
 let D, fonteSheets = false;
 const S = { v: "macro", p: "", u: "", q: "", edit: null, nivel: "micro", aviso: "" };
@@ -125,17 +125,23 @@ function vMeso() {
       <button class="lnk" data-go="micro" data-u="${u.id}">${n===1?'Ver o plano de aula':'Ver os '+n+' planos de aula'}</button>${edBtns("meso", u.id)}</article>`; }).join("") || '<p class="muted">Não há unidades neste período. Adicione uma no separador Adicionar.</p>'}</div>`;
 }
 
+const planoBtn = p => {
+  p = String(p || "").trim();
+  const ok = p && (/^https?:\/\//i.test(p) || !/^[a-z][a-z0-9+.-]*:/i.test(p));
+  return ok ? `<a class="plano" href="${esc(p)}" target="_blank" rel="noopener" download>Descarregar plano de aula</a>`
+            : `<p class="plano-vazio">Plano de aula por adicionar</p>`;
+};
 function vMicro() {
   let as = D.micro.slice().sort((a, b) => (a.data || "").localeCompare(b.data || "") || (+a.sessao) - (+b.sessao));
   if (S.u) as = as.filter(a => a.unidade === S.u); else if (S.p) as = as.filter(a => { const u = byId("meso", a.unidade); return u && u.periodo === S.p; });
   if (S.q) { const q = S.q.toLowerCase(); as = as.filter(a => Object.values(a).join(" ").toLowerCase().includes(q)); }
   const prox = as.find(a => a.data >= hoje);
   return `<div class="bar"><label>Unidade<select data-f="u"><option value="">Todas</option>${D.meso.slice().sort(sortBy("inicio")).map(u => `<option value="${u.id}"${S.u === u.id ? " selected" : ""}>${esc(u.titulo)}</option>`).join("")}</select></label>
-  <label>Pesquisar<input type="search" data-f="q" value="${esc(S.q)}" placeholder="Sumário, atividade, material"></label></div>
+  <label>Pesquisar<input type="search" data-f="q" value="${esc(S.q)}" placeholder="Procurar no sumário"></label></div>
   <div class="list">${as.map(a => { const u = byId("meso", a.unidade), p = u && byId("macro", u.periodo);
     return `<article class="card aula${prox === a ? " atual" : ""}"><div class="date"><b>${a.data ? dt(a.data).getDate() : "?"}</b><span>${a.data ? dt(a.data).toLocaleDateString("pt-PT", { month: "short" }) : ""}</span></div>
       <div class="body"><p class="muted">${p ? esc(p.titulo) + " › " : ""}${u ? `<a data-go="meso" data-u="${u.id}">${esc(u.titulo)}</a>` : "Sem unidade"} › Aula ${esc(a.sessao || "?")} ${prox === a ? '<span class="tag">próxima</span>' : ""}</p>
-      <h3>${esc(a.sumario)}</h3>${list("Atividades", a.atividades, 0, 1)}${list("Estratégias", a.estrategias)}${list("Avaliação formativa", a.avaliacao)}${list("Materiais e links", a.materiais, 1)}${edBtns("micro", a.id)}</div></article>`; }).join("") || '<p class="muted">Nenhum plano de aula corresponde a este filtro.</p>'}</div>`;
+      <h3>${esc(a.sumario)}</h3>${planoBtn(a.plano)}${edBtns("micro", a.id)}</div></article>`; }).join("") || '<p class="muted">Nenhum plano de aula corresponde a este filtro.</p>'}</div>`;
 }
 
 function vGerir() {
@@ -271,6 +277,9 @@ details ul{margin:4px 0 0;padding-left:20px}
 .body{flex:1;min-width:0}
 .crumb{font-size:.88em;margin:0 0 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mu)}
 .crumb button{padding:2px 8px;font-size:.8em}
+.plano{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:5px}
+.plano:hover{background:#0e2238}
+.plano-vazio{margin:8px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:5px;color:var(--mu);font-size:.9em}
 .ed{display:flex;gap:6px;margin-top:10px}.ed button{font-size:.78em;padding:3px 9px}
 .aviso{background:#fff6e8;border:1px solid #f0c27a;padding:8px 12px;border-radius:6px}
 @media(max-width:560px){.aula{flex-direction:column;gap:8px}.date{display:flex;gap:6px;align-items:baseline;padding:4px 10px;width:fit-content;flex:none}
