@@ -22,10 +22,10 @@
       <a href="#sobre">Sobre Nós</a>
       <a href="#estagio">O Estágio</a>
       <a href="#objetivos">Objetivos</a>
-      <a href="#teoria">Fundamentação</a>
       <a href="#diario">Diário de Bordo</a>
       <a href="#calendario">Calendário</a>
       <a href="#atualidade">Atualidade</a>
+      <a href="#teoria">Fundamentação</a>
     </nav>
   </div>
 </header>
@@ -35,16 +35,23 @@
 <!-- ============ INÍCIO ============ -->
 <section id="inicio" data-page data-titulo="Início">
   <div class="hero">
-    <svg class="campo" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <svg class="campo" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
       <g fill="none" stroke="#fff" stroke-width="1.2" stroke-opacity=".5">
-        <rect x="10" y="10" width="340" height="160"/>
-        <line x1="180" y1="10" x2="180" y2="170"/>
-        <circle cx="180" cy="90" r="26"/>
-        <line x1="120" y1="10" x2="120" y2="170" stroke-dasharray="4 4"/>
-        <line x1="240" y1="10" x2="240" y2="170" stroke-dasharray="4 4"/>
-        <path d="M10 50h28v80H10M350 50h-28v80h28"/>
+        <rect x="10" y="10" width="280" height="150"/>
+        <line x1="150" y1="10" x2="150" y2="160"/>
+        <circle cx="150" cy="85" r="18"/>
       </g>
-      <circle cx="180" cy="90" r="3" fill="#f0c419"/>
+      <g id="meio" fill="none" stroke="#fff" stroke-width="1.2" stroke-opacity=".5">
+        <rect x="10" y="60.5" width="58" height="49"/>
+        <path d="M68 67A18 18 0 0 1 68 103"/>
+        <path d="M68 67A18 18 0 0 0 68 103" stroke-dasharray="3 3"/>
+        <path d="M10 19h29.9A67.5 67.5 0 0 1 39.9 151H10"/>
+        <path d="M25.75 72.5A12.5 12.5 0 0 1 25.75 97.5"/>
+        <line x1="22" y1="76" x2="22" y2="94"/>
+        <circle cx="25.75" cy="85" r="2.25"/>
+      </g>
+      <use href="#meio" transform="translate(300 0) scale(-1 1)"/>
+      <circle cx="150" cy="85" r="3" fill="#f0c419"/>
     </svg>
     <div class="hero-in">
       <div class="hero-txt">
@@ -368,6 +375,19 @@
     <p class="aviso">Os dados mostrados são exemplos. O planeamento real será acrescentado em breve.</p>
     <div id="cal-escolar"></div>
     <noscript><p>Este calendário precisa de JavaScript ativo no navegador.</p></noscript>
+    <details class="como">
+      <summary>Como acrescentar um plano de aula</summary>
+      <ol>
+        <li>No GitHub, abrir o repositório do portefólio e entrar na pasta <b>planos</b>.</li>
+        <li>Clicar em <b>Add file</b>, depois <b>Upload files</b>, e arrastar o PDF do plano. Dar ao ficheiro um nome simples, sem espaços nem acentos (por exemplo <code>aula-13.pdf</code>). Clicar em <b>Commit changes</b>.</li>
+        <li>Voltar à raiz do repositório, abrir o ficheiro <b>calendario.js</b> e clicar no lápis (<b>Edit this file</b>).</li>
+        <li>Na lista <code>micro</code>, copiar uma linha de aula e alterar os dados:
+<pre>{id:"a13",unidade:"u1",data:"2026-10-01",sessao:"3",sumario:"Serviço por baixo.",plano:"planos/aula-13.pdf"},</pre>
+          O <code>id</code> tem de ser único e a <code>unidade</code> (u1, u2, ...) indica a que unidade didática a aula pertence.</li>
+        <li>Clicar em <b>Commit changes</b>. Ao fim de um a dois minutos, recarregar o site: a aula aparece com o botão "Descarregar plano de aula".</li>
+      </ol>
+      <p>Para trocar um plano já existente, carregar um PDF com o mesmo nome na pasta <b>planos</b>.</p>
+    </details>
   </div>
 </section>
 

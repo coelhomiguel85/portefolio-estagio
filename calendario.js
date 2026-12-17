@@ -98,6 +98,8 @@ function list(t, s, lk, open) {
   return `<details${open ? " open" : ""}><summary>${t}</summary><ul>${L.map(x => `<li>${lk && /^https?:\/\//.test(x) ? `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x.replace(/^https?:\/\/(www\.)?/, "").slice(0, 50))}</a>` : esc(x)}</li>`).join("")}</ul></details>`;
 }
 const edBtns = (n, id) => podeEditar() ? `<div class="ed"><button data-ed="${n}" data-id="${id}">Editar</button><button data-del="${n}" data-id="${id}">Apagar</button></div>` : "";
+const PC = ["#1d5c96", "#26784a", "#c2570f"];
+const pcol = id => { const i = periodos().findIndex(p => p.id === id); return i < 0 ? "#0e2238" : PC[i % 3]; };
 const periodos = () => D.macro.filter(x => x.tipo === "periodo").sort(sortBy("inicio"));
 
 function banda() {
@@ -107,7 +109,7 @@ function banda() {
   const pos = x => { const s = t(x.inicio), e = t(x.fim || x.inicio) + dia; return `left:${(s - a) / T * 100}%;width:${Math.max(.5, (e - s) / T * 100)}%`; };
   const h = t(hoje);
   return `<div class="banda" role="img" aria-label="Linha do ano letivo">
-    ${all.filter(x => x.tipo === "periodo").map(x => `<button class="b-per" style="${pos(x)}" data-go="meso" data-p="${x.id}" title="${esc(x.titulo)}">${esc(x.titulo)}</button>`).join("")}
+    ${all.filter(x => x.tipo === "periodo").map(x => `<button class="b-per" style="${pos(x)};--pc:${pcol(x.id)}" data-go="meso" data-p="${x.id}" title="${esc(x.titulo)}">${esc(x.titulo)}</button>`).join("")}
     ${all.filter(x => x.tipo !== "periodo").map(x => `<span class="b-${x.tipo}" style="${pos(x)}" title="${esc(x.titulo)}"></span>`).join("")}
     ${h >= a && h < b ? `<i class="hoje" style="left:${(h - a) / T * 100}%"><em>hoje</em></i>` : ""}</div>
     <p class="legenda"><span class="k-per"></span>Períodos <span class="k-ferias"></span>Interrupções <span class="k-avaliacao"></span>Avaliação <span class="k-marco"></span>Marcos</p>`;
@@ -118,7 +120,7 @@ function vMacro() {
   return banda() + `<div class="grid">${periodos().map(p => {
     const us = D.meso.filter(u => u.periodo === p.id).sort(sortBy("inicio"));
     const na = D.micro.filter(a => us.some(u => u.id === a.unidade)).length, at = hoje >= p.inicio && hoje <= p.fim;
-    return `<article class="card${at ? " atual" : ""}"><div class="row"><h3>${esc(p.titulo)}</h3>${at ? '<span class="tag">a decorrer</span>' : ""}</div>
+    return `<article class="card${at ? " atual" : ""}" style="--pc:${pcol(p.id)}"><div class="row"><h3>${esc(p.titulo)}</h3>${at ? '<span class="tag">a decorrer</span>' : ""}</div>
       <p class="muted">De ${fd(p.inicio)} a ${fd(p.fim)}. ${us.length} ${us.length===1?'unidade':'unidades'}, ${na} ${na===1?'aula planificada':'aulas planificadas'}.</p>${p.notas ? `<p class="nota">${esc(p.notas)}</p>` : ""}
       <div class="chips">${us.map(u => `<button class="chip" data-go="meso" data-u="${u.id}">${esc(u.titulo)}</button>`).join("") || '<span class="muted">Ainda sem unidades.</span>'}</div>
       <button class="lnk" data-go="meso" data-p="${p.id}">Ver unidades deste período</button>${edBtns("macro", p.id)}</article>`; }).join("")}</div>
@@ -130,7 +132,7 @@ function vMeso() {
   if (S.u) us = us.filter(u => u.id === S.u); else if (S.p) us = us.filter(u => u.periodo === S.p);
   return `<div class="bar"><label>Período<select data-f="p"><option value="">Todos</option>${periodos().map(p => `<option value="${p.id}"${S.p === p.id ? " selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select></label></div>
   <div class="grid">${us.map(u => { const p = byId("macro", u.periodo), n = D.micro.filter(a => a.unidade === u.id).length, pct = +u.aulas ? Math.min(100, Math.round(n / u.aulas * 100)) : 0;
-    return `<article class="card"><p class="muted">${p ? esc(p.titulo) : "Sem período"}, ${fd(u.inicio)} a ${fd(u.fim)}</p><h3>${esc(u.titulo)}</h3>
+    return `<article class="card" style="--pc:${pcol(u.periodo)}"><p class="muted">${p ? esc(p.titulo) : "Sem período"}, ${fd(u.inicio)} a ${fd(u.fim)}</p><h3>${esc(u.titulo)}</h3>
       <div class="prog"><i style="width:${pct}%"></i></div><p class="muted">${n} de ${esc(u.aulas || "?")} aulas planificadas</p>
       ${list("Objetivos", u.objetivos, 0, 1)}${list("Conteúdos", u.conteudos)}${list("Competências / Aprendizagens Essenciais", u.competencias)}${list("Recursos", u.recursos, 1)}
       <button class="lnk" data-go="micro" data-u="${u.id}">${n===1?'Ver o plano de aula':'Ver os '+n+' planos de aula'}</button>${edBtns("meso", u.id)}</article>`; }).join("") || '<p class="muted">Não há unidades neste período. Adicione uma no separador Adicionar.</p>'}</div>`;
@@ -152,7 +154,7 @@ function vMicro() {
   return `<div class="bar"><label>Unidade<select data-f="u"><option value="">Todas</option>${D.meso.slice().sort(sortBy("inicio")).map(u => `<option value="${u.id}"${S.u === u.id ? " selected" : ""}>${esc(u.titulo)}</option>`).join("")}</select></label>
   <label>Pesquisar<input type="search" data-f="q" value="${esc(S.q)}" placeholder="Procurar no sumário"></label></div>
   <div class="list">${as.map(a => { const u = byId("meso", a.unidade), p = u && byId("macro", u.periodo);
-    return `<article class="card aula${prox === a ? " atual" : ""}"><div class="date"><b>${a.data ? dt(a.data).getDate() : "?"}</b><span>${a.data ? dt(a.data).toLocaleDateString("pt-PT", { month: "short" }) : ""}</span></div>
+    return `<article class="card aula${prox === a ? " atual" : ""}" style="--pc:${pcol(u && u.periodo)}"><div class="date"><b>${a.data ? dt(a.data).getDate() : "?"}</b><span>${a.data ? dt(a.data).toLocaleDateString("pt-PT", { month: "short" }) : ""}</span></div>
       <div class="body"><p class="muted">${p ? esc(p.titulo) + " › " : ""}${u ? `<a data-go="meso" data-u="${u.id}">${esc(u.titulo)}</a>` : "Sem unidade"} › Aula ${esc(a.sessao || "?")} ${prox === a ? '<span class="tag">próxima</span>' : ""}</p>
       <h3>${esc(a.sumario)}</h3>${planoBtn(a.plano)}${reflexaoBtn(a.reflexao)}${edBtns("micro", a.id)}</div></article>`; }).join("") || '<p class="muted">Nenhum plano de aula corresponde a este filtro.</p>'}</div>`;
 }
@@ -299,6 +301,14 @@ details ul{margin:4px 0 0;padding-left:20px}
 .aviso{background:#fff6e8;border:1px solid #f0c27a;padding:8px 12px;border-radius:6px}
 @media(max-width:560px){.aula{flex-direction:column;gap:8px}.date{display:flex;gap:6px;align-items:baseline;padding:4px 10px;width:fit-content;flex:none}
  nav button{flex:1 1 40%}.b-per{font-size:.68em;padding:0 4px}}
+.b-per{background:var(--pc,var(--ink))}
+.card{border-top:5px solid var(--pc,var(--line))}
+.card h3{color:var(--pc,inherit)}
+.card.atual{border-color:var(--pc,var(--ink));box-shadow:inset 4px 0 0 var(--pc,var(--ink))}
+.prog i{background:var(--pc,var(--green))}
+.date{border-top-color:var(--pc,var(--ink))}.date b{color:var(--pc,var(--ink))}
+.plano{background:var(--pc,var(--ink))}.plano:hover{background:var(--pc,#0e2238);filter:brightness(.88)}
+.tag{background:var(--pc,var(--ink))}.card .lnk{color:var(--pc,var(--ink))}
 `;
 
 init();

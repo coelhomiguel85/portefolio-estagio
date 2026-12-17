@@ -164,3 +164,62 @@ section[data-page]{scroll-margin-top:60px}
 .estado[data-v="feito"] .estado-bola{left:35px}
 .estado:focus-visible{outline:3px solid var(--apito);outline-offset:3px;border-radius:99px}
 @media (max-width:560px){.estado{align-self:flex-start}.estado-txt{text-align:left}.tarefas li{flex-direction:column;align-items:flex-start}}
+
+/* Instruções de edição */
+.como{margin-top:28px;border:1px solid var(--linha);border-radius:4px;background:#fff;padding:0}
+.como summary{cursor:pointer;font-weight:600;padding:14px 18px;color:var(--tinta)}
+.como summary:focus-visible{outline:3px solid var(--apito);outline-offset:2px}
+.como[open] summary{border-bottom:1px solid var(--linha)}
+.como ol,.como p{margin:14px 18px}
+.como li{margin-bottom:.6em}
+.como code,.como pre{font-family:ui-monospace,Menlo,monospace;font-size:.88rem;background:#eef2f6;border-radius:3px}
+.como code{padding:1px 5px}
+.como pre{padding:10px 12px;overflow-x:auto;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+
+/* Uma cor por área de desempenho */
+.area:nth-of-type(1),.prazos article:nth-child(1){--c:#1d5c96}
+.area:nth-of-type(2),.prazos article:nth-child(2){--c:#26784a}
+.area:nth-of-type(3),.prazos article:nth-child(3){--c:#c2570f}
+.area{border-top:6px solid var(--c);padding-top:14px}
+.area h2,.area .progresso{color:var(--c)}
+.area .estado[data-v="feito"] .estado-trilho{background:var(--c)}
+.prazos article{border-top:6px solid var(--c)}
+.prazos article h2,.prazos article h3{color:var(--c)}
+.prazos{gap:0 20px}
+.prazos article{padding-right:0}
+.hero-in>*{min-width:0}
+.hero-foto img{display:block;width:100%;height:auto}
+
+/* Cores em todo o site: azul, verde e laranja */
+:root{--azul:#1d5c96;--verde:#26784a;--laranja:#c2570f}
+section[data-page]{--c:var(--apito)}
+#sobre,#teoria{--c:var(--azul)}
+#diario{--c:var(--verde)}
+#atualidade{--c:var(--laranja)}
+.pagina h1::after{content:"";display:block;width:72px;height:6px;margin-top:14px;background:var(--c);border-radius:2px}
+.pagina h2.sec{color:var(--c)}
+#sobre h2.sec,#teoria h2.sec,#diario h2.sec,#atualidade h2.sec{color:var(--c)}
+#estagio h2.sec,#objetivos h2.sec{color:var(--tinta)}
+.pagina .lnk,.pagina a:not(.btn):not(.plano){text-decoration-color:var(--c)}
+.contexto dt{color:var(--azul)}
+.pessoa{border-top-color:var(--azul)}
+.carr-barra button{background:var(--azul)}
+.carr-barra button:hover{background:var(--tinta)}
+.carr-pontos button[aria-current="true"]{box-shadow:0 0 0 2px var(--azul)}
+.faixa article{border-top:6px solid var(--c1,var(--azul));padding-top:16px}
+.faixa article:nth-child(1){--c1:var(--azul)}.faixa article:nth-child(2){--c1:var(--verde)}.faixa article:nth-child(3){--c1:var(--laranja)}
+.faixa article h2{color:var(--c1)}.faixa article .lnk{color:var(--c1)}
+.faixa article{border-right:0;margin-right:20px;padding-right:0}
+.faixa article:last-child{margin-right:0}
+.resumo article:nth-child(1){border-top-color:var(--azul)}.resumo article:nth-child(2){border-top-color:var(--verde)}.resumo article:nth-child(3){border-top-color:var(--laranja)}
+.resumo article:nth-child(1) h2{color:var(--azul)}.resumo article:nth-child(2) h2{color:var(--verde)}.resumo article:nth-child(3) h2{color:var(--laranja)}
+.entrada:nth-child(3n+1),.recurso:nth-child(3n+1){--e:var(--azul)}
+.entrada:nth-child(3n+2),.recurso:nth-child(3n+2){--e:var(--verde)}
+.entrada:nth-child(3n+3),.recurso:nth-child(3n+3){--e:var(--laranja)}
+.entrada,.recurso{border-top:6px solid var(--e)}
+.entrada h3{color:var(--e)}
+.recurso .fonte{color:var(--e)}
+.como summary{color:var(--c,var(--tinta))}
+.como{border-top:5px solid var(--laranja)}
+#calendario{--c:var(--azul)}
+.como summary{color:var(--tinta)}
